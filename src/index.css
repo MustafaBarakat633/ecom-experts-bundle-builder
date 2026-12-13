@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4e2fd2;
+  --color-surface-accent: #edf4ff;
+  --color-surface-hover: #dce9ff;
+}
+
+:root {
+  font-family: "Gilroy", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
