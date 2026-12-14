@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef, useId, useState } from "react";
+import Cameras from "./accordion-contents/Cameras";
 
 const accordionData = [
   {
     id: 1,
     icon: "/images/accordion-icons/cameras.svg",
     title: "Choose your cameras",
-    content: "Content for Accordion Item 1",
+    content: <Cameras />,
   },
   {
     id: 2,
@@ -151,7 +152,7 @@ function AccordionItem({
             flex justify-between max-[345px]:justify-center items-center gap-3 flex-wrap
             duration-300 transition
             px-3.75 py-5
-            border-y-[0.5px] ${isExpanded ? "border-b-0" : ""}`}
+          border-y-black border-y-[0.5px] ${isExpanded ? "border-b-transparent" : ""}`}
         >
           <span className="flex items-center gap-2">
             <img src={icon} alt="" aria-hidden="true" />
@@ -190,7 +191,9 @@ function AccordionItem({
         inert={!isExpanded}
         id={panelId}
       >
-        {content}
+        <div className="grid gap-3.75 grid-cols-[repeat(auto-fit,minmax(232px,1fr))] desktop:grid-cols-2 desktop:flex flex-wrap justify-center">
+          {content}
+        </div>
         {step < length && (
           <div className="text-center mt-3.75">
             <button

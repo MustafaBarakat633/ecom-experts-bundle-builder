@@ -4,6 +4,8 @@
   --color-primary: #4e2fd2;
   --color-surface-accent: #edf4ff;
   --color-surface-hover: #dce9ff;
+
+  --breakpoint-desktop: 1735px;
 }
 
 :root {
