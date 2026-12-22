@@ -132,55 +132,57 @@ function AccordionItem({
         ${isExpanded ? "bg-surface-accent sm:rounded-[10px]" : ""}`}
       style={{ maxHeight: `${maxHeight}px` }}
     >
-      <button
-        ref={(element) => {
-          btnRef.current = element;
-          headerRef?.(element);
-        }}
-        type="button"
-        className="w-full cursor-pointer hover:bg-surface-accent sm:hover:rounded-[10px] duration-300"
-        onClick={onToggle}
-        aria-expanded={isExpanded}
-        aria-controls={panelId}
-      >
-        <span className="block uppercase tracking-widest px-3.75 py-1.25 text-[10px] text-start">
-          Step {step} of {length}
-        </span>
+      <h2>
+        <button
+          ref={(element) => {
+            btnRef.current = element;
+            headerRef?.(element);
+          }}
+          type="button"
+          className="w-full cursor-pointer hover:bg-surface-accent sm:hover:rounded-[10px] duration-300"
+          onClick={onToggle}
+          aria-expanded={isExpanded}
+          aria-controls={panelId}
+        >
+          <span className="block uppercase tracking-widest px-3.75 py-1.25 text-[10px] text-start">
+            Step {step} of {length}
+          </span>
 
-        <span
-          className={`
+          <span
+            className={`
             flex justify-between max-[345px]:justify-center items-center gap-3 flex-wrap
             duration-300 transition
             px-3.75 py-5
           border-y-black border-y-[0.5px] ${isExpanded ? "border-b-transparent" : ""}`}
-        >
-          <span className="flex items-center gap-2">
-            <img src={icon} alt="" aria-hidden="true" />
-            <span className="text-[18px] font-bold">{title}</span>
-          </span>
+          >
+            <span className="flex items-center gap-2">
+              <img src={icon} alt="" aria-hidden="true" />
+              <span className="text-[18px] font-bold">{title}</span>
+            </span>
 
-          <span className="flex items-center gap-1 text-primary">
-            <span
-              className={`
+            <span className="flex items-center gap-1 text-primary">
+              <span
+                className={`
                 inline-block overflow-hidden whitespace-nowrap
                 transition-[max-width,opacity] duration-300 ease-in-out
                 ${isExpanded ? "max-w-24 opacity-100" : "max-w-0 opacity-0"}
               `}
-              aria-hidden={!isExpanded}
-            >
-              2 selected
+                aria-hidden={!isExpanded}
+              >
+                2 selected
+              </span>
+              <img
+                src="/images/accordion-icons/chevron.svg"
+                alt=""
+                aria-hidden="true"
+                className={`transition-transform duration-300 ${
+                  isExpanded ? "rotate-180" : ""
+                }`}
+              />
             </span>
-            <img
-              src="/images/accordion-icons/chevron.svg"
-              alt=""
-              aria-hidden="true"
-              className={`transition-transform duration-300 ${
-                isExpanded ? "rotate-180" : ""
-              }`}
-            />
           </span>
-        </span>
-      </button>
+        </button>
+      </h2>
 
       <div
         ref={contentRef}

@@ -20,9 +20,9 @@ export default function Card({
       </div>
       <div className="flex-1 flex flex-col">
         <div className="flex-1">
-          <p className="text-[16px] font-semibold text-black tracking-[0.6px] mb-2">
+          <h3 className="text-[16px] font-semibold text-black tracking-[0.6px] mb-2">
             {title}
-          </p>
+          </h3>
           <p className="text-[#1F1F1FBF] text-[12px]/[130%] mb-2.5 tracking-[0.6px]">
             {description}{" "}
             <a href={`#${id}`} className="text-[#0000EE] underline capitalize">
