@@ -1,4 +1,5 @@
 import { useState } from "react";
+import QuantityStepper from "./QuantityStepper";
 
 export default function Card({
   item: { id, title, description, colors, price, discountPercent, image },
@@ -52,15 +53,7 @@ export default function Card({
         </div>
 
         <div className="flex justify-between items-center gap-2.5">
-          <div className="text-[#575757] flex items-center gap-1.5">
-            <button className="rounded-sm w-5 h-5 bg-gray-50 inline-flex justify-center items-center cursor-pointer">
-              -
-            </button>
-            <span className="text-black">1</span>
-            <button className="rounded-sm w-5 h-5 bg-gray-50 inline-flex justify-center items-center cursor-pointer">
-              +
-            </button>
-          </div>
+          <QuantityStepper bgColor="#F0F4F7" />
           <p className="flex desktop:flex-col gap-0.75 items-center  font-[16px] tracking-[0.6px]">
             {discountPercent > 0 && (
               <span className="text-[#D8392B] line-through decoration-1">
